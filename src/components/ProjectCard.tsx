@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ProjectCover from './ProjectCover';
+import { appStatusMeta } from '@/data/projects';
 import { scaleReveal } from '@/styles/motionVariants';
 import type { Project } from '@/types/project';
 
@@ -41,9 +42,12 @@ const ProjectCard = ({ project }: ProjectCardProps) => (
         <span className="glass absolute left-3 top-3 rounded-pill px-3 py-1 text-[0.7rem] font-semibold text-ink">
           {project.sector}
         </span>
-        {project.appComingSoon ? (
-          <span className="absolute right-3 top-3 rounded-pill bg-black/60 px-3 py-1 text-[0.7rem] font-semibold text-white backdrop-blur">
-            App soon
+        {project.appStatus ? (
+          <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-pill bg-black/60 px-3 py-1 text-[0.7rem] font-semibold text-white backdrop-blur">
+            {project.appStatus !== 'live' ? (
+              <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand-tealsoft" />
+            ) : null}
+            {appStatusMeta[project.appStatus].badge}
           </span>
         ) : null}
       </Link>
@@ -77,6 +81,16 @@ const ProjectCard = ({ project }: ProjectCardProps) => (
               className="inline-flex items-center gap-1.5 rounded-pill border border-line px-4 py-2 text-sm font-semibold text-brand-cyan transition hover:border-brand-cyan/40 hover:bg-brand-cyan/5"
             >
               Live site <ArrowUpRight />
+            </a>
+          ) : null}
+          {project.playStoreUrl ? (
+            <a
+              href={project.playStoreUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-pill border border-line px-4 py-2 text-sm font-semibold text-brand-cyan transition hover:border-brand-cyan/40 hover:bg-brand-cyan/5"
+            >
+              Google Play <ArrowUpRight />
             </a>
           ) : null}
         </div>

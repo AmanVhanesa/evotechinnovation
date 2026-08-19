@@ -62,6 +62,49 @@ const ProjectCover = ({ project, className = '', compact }: ProjectCoverProps) =
     );
   }
 
+  if (project.logo) {
+    // Brand-mark cover: the logo floats on a light plate washed in the project's own colours.
+    return (
+      <div className={`relative h-full w-full overflow-hidden bg-[#f4f7fa] ${className}`}>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.09]"
+          style={{ background: `linear-gradient(135deg, ${project.cover.from}, ${project.cover.to})` }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-12 -top-20 h-64 w-64 rounded-full opacity-[0.22] blur-3xl"
+          style={{ background: project.cover.from }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -right-10 h-72 w-72 rounded-full opacity-[0.18] blur-3xl"
+          style={{ background: project.cover.to }}
+        />
+        <svg
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full opacity-70 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
+        >
+          <defs>
+            <pattern id={`logo-grid-${project.slug}`} width="34" height="34" patternUnits="userSpaceOnUse">
+              <path d="M34 0H0v34" fill="none" stroke="rgba(13,30,50,0.05)" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#logo-grid-${project.slug})`} />
+        </svg>
+        <img
+          src={project.logo}
+          alt={`${project.title} logo`}
+          loading="lazy"
+          decoding="async"
+          className={`absolute left-1/2 top-1/2 max-h-[62%] w-[58%] -translate-x-1/2 -translate-y-1/2 object-contain ${
+            compact ? 'max-w-[340px]' : 'max-w-[520px]'
+          }`}
+        />
+      </div>
+    );
+  }
+
   if (project.image) {
     // Screenshots keep their own aspect ratio on a soft plate so they're never cropped.
     return (

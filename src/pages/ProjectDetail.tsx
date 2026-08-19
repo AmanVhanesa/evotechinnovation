@@ -7,7 +7,7 @@ import CTAButton from '@/components/CTAButton';
 import Magnetic from '@/components/Magnetic';
 import ProjectCover from '@/components/ProjectCover';
 import Reveal from '@/components/Reveal';
-import { getProjectBySlug, projects } from '@/data/projects';
+import { appStatusMeta, getProjectBySlug, projects } from '@/data/projects';
 import usePageMeta from '@/hooks/usePageMeta';
 import { fadeInUp, pageTransition, scaleReveal } from '@/styles/motionVariants';
 
@@ -45,6 +45,7 @@ const ProjectDetail = () => {
   }
 
   const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
+  const isApp = project.category === 'app';
 
   return (
     <motion.div variants={pageTransition} initial="hidden" animate="visible" exit="exit">
@@ -82,10 +83,10 @@ const ProjectDetail = () => {
                 <CTAButton href={project.playStoreUrl} external variant="secondary">
                   Get it on Play Store
                 </CTAButton>
-              ) : project.appComingSoon ? (
+              ) : project.appStatus ? (
                 <span className="pill !px-5 !py-3 text-[0.95rem] font-semibold">
                   <span className="h-2 w-2 animate-pulse-dot rounded-full bg-brand-teal" />
-                  Android app · Coming soon
+                  {appStatusMeta[project.appStatus].detail}
                 </span>
               ) : null}
             </div>
@@ -107,7 +108,7 @@ const ProjectDetail = () => {
             className="absolute -inset-8 -z-10 rounded-[3rem] opacity-25 blur-3xl"
             style={{ background: `linear-gradient(135deg, ${project.cover.from}, ${project.cover.to})` }}
           />
-          {project.category === 'app' && !project.image && !project.liveEmbed ? (
+          {isApp && !project.image && !project.liveEmbed ? (
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-linestrong shadow-lift sm:aspect-[16/8.5]">
               <ProjectCover project={project} className="absolute inset-0" />
             </div>
@@ -189,28 +190,55 @@ const ProjectDetail = () => {
           <Reveal>
             <h2 className="font-display text-2xl font-semibold tracking-tighter text-ink">Gallery</h2>
           </Reveal>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {project.gallery.map((shot, index) => (
-              <motion.figure
-                key={shot.src}
-                variants={scaleReveal}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className={`group overflow-hidden rounded-2xl border border-line bg-[#eef2f7] shadow-card ${
-                  index === 0 ? 'sm:col-span-2' : ''
-                }`}
-              >
-                <img
-                  src={shot.src}
-                  alt={shot.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-contain transition-transform duration-700 ease-apple group-hover:scale-[1.02]"
-                />
-              </motion.figure>
-            ))}
-          </div>
+          {isApp ? (
+            // Portrait phone captures — framed in a bezel and kept narrow, so they read as a
+            // device rather than being stranded inside a landscape plate.
+            <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:gap-7">
+              {project.gallery.map((shot) => (
+                <motion.figure
+                  key={shot.src}
+                  variants={scaleReveal}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="group overflow-hidden rounded-[1.7rem] border-4 border-[#11161f] bg-[#11161f] shadow-lift transition-transform duration-500 ease-apple hover:-translate-y-1.5"
+                >
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width={720}
+                    height={1551}
+                    className="block w-full rounded-[1.4rem]"
+                  />
+                </motion.figure>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {project.gallery.map((shot, index) => (
+                <motion.figure
+                  key={shot.src}
+                  variants={scaleReveal}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  className={`group overflow-hidden rounded-2xl border border-line bg-[#eef2f7] shadow-card ${
+                    index === 0 ? 'sm:col-span-2' : ''
+                  }`}
+                >
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain transition-transform duration-700 ease-apple group-hover:scale-[1.02]"
+                  />
+                </motion.figure>
+              ))}
+            </div>
+          )}
         </section>
       ) : null}
 

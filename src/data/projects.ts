@@ -1,4 +1,4 @@
-import type { Project } from '@/types/project';
+import type { AppStatus, Project } from '@/types/project';
 
 export const projects: Project[] = [
   {
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     liveUrl: 'https://spinternationalschool.com',
     liveLabel: 'spinternationalschool.com',
     liveEmbed: true,
-    appComingSoon: true,
+    appStatus: 'coming-soon',
     cover: { from: '#0e7ea3', to: '#134e7c' },
     featured: true,
   },
@@ -118,28 +118,37 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: 'Cost Wise',
+    title: 'Costwise',
     slug: 'cost-wise',
     category: 'app',
     categoryLabel: 'Mobile App · Android',
-    sector: 'Finance & Productivity',
+    sector: 'Personal Finance',
     tagline: 'Spend smart. Save smarter.',
     description:
-      'A mobile expense and budgeting app that helps people and small businesses track costs and stay on top of their money.',
+      'A personal finance app that turns everyday spending into budgets, categories and insights you can act on.',
     overview:
-      'Cost Wise is a mobile app that makes everyday money management effortless. Users log expenses in seconds, organise spending into categories, set budgets and see exactly where their money goes — all in a fast, private, offline-friendly experience designed for individuals and small businesses alike.',
-    year: '2024',
-    tech: ['Flutter', 'Dart', 'Android', 'Local Storage'],
-    services: ['App UX design', 'Android development', 'Data & sync'],
+      'Costwise is a personal finance app that makes everyday money management effortless. Users log an expense in seconds, sort it into a category they defined themselves, set a monthly budget and watch a live donut of where the money actually went. It ships with multi-currency support, biometric lock, spending reminders and a full dark theme — built for people who want the discipline of a budget without the friction of a spreadsheet.',
+    year: '2025',
+    tech: ['Flutter', 'Dart', 'Firebase', 'Android'],
+    services: ['App UX design', 'Android development', 'Auth & cloud sync', 'Brand & identity'],
     features: [
-      'One-tap expense logging with smart categories',
-      'Budgets, limits and spending insights',
-      'Clear charts and monthly summaries',
-      'Offline-first and privacy-friendly',
-      'Lightweight and fast on any Android device',
+      'One-tap expense and income logging with custom categories',
+      'Monthly budgets with live spent-vs-remaining tracking',
+      'Spending insights — category breakdown and trend charts',
+      'Multi-currency support with 150+ currencies',
+      'Biometric lock, daily reminders and a true dark theme',
     ],
-    appComingSoon: true,
-    cover: { from: '#0e7ea3', to: '#17a06a' },
+    appStatus: 'closed-testing',
+    logo: '/projects/costwise-logo.png',
+    gallery: [
+      { src: '/projects/costwise-dashboard.webp', alt: 'Costwise home screen showing total balance, quick actions and recent transactions' },
+      { src: '/projects/costwise-insights.webp', alt: 'Costwise spending insights with a monthly donut chart and category breakdown' },
+      { src: '/projects/costwise-budgets.webp', alt: 'Costwise monthly budget screen with an add-budget dialog open' },
+      { src: '/projects/costwise-transactions.webp', alt: 'Costwise transaction ledger listing expenses and income by date' },
+      { src: '/projects/costwise-categories.webp', alt: 'Costwise category manager with separate income and expense category lists' },
+      { src: '/projects/costwise-dark.webp', alt: 'Costwise home screen in dark theme' },
+    ],
+    cover: { from: '#1c3a45', to: '#17a06a' },
     featured: false,
   },
   {
@@ -147,24 +156,86 @@ export const projects: Project[] = [
     slug: 'vanbook',
     category: 'app',
     categoryLabel: 'Mobile App · Android',
-    sector: 'Transport & Booking',
-    tagline: 'Booking made effortless.',
+    sector: 'School Transport',
+    tagline: 'Fees tracked. Reminders sent. Van full.',
     description:
-      'A mobile booking app that connects customers with van and transport services for quick, reliable trips.',
+      'A fee tracker built for school van drivers — who has paid, who has not, and a reminder sent in two taps.',
     overview:
-      'Vanbook is a mobile booking app that streamlines van and transport bookings end to end — from requesting a vehicle to confirming the trip. It is built for speed and reliability, giving customers a simple way to book and operators a clean way to manage demand.',
-    year: '2024',
-    tech: ['Flutter', 'Dart', 'Android'],
-    services: ['App UX design', 'Android development', 'Booking flow'],
+      'School van drivers run a real business out of a paper diary: thirty-odd families, a monthly fee each, and no reliable way to remember who is behind. Vanbook replaces that diary. Drivers import students straight from their phone contacts, mark a month paid from a single sheet, and see a live defaulters list. When a fee is overdue, one tap opens a pre-written reminder in SMS or WhatsApp — and a PDF invoice can be shared just as fast. It works with no signal and syncs when it finds one.',
+    year: '2026',
+    tech: ['Flutter', 'Dart', 'Drift / SQLite', 'Firebase', 'Android'],
+    services: ['Product definition', 'App UX design', 'Android development', 'Offline-first architecture'],
     features: [
-      'Fast, friction-free booking flow',
-      'Trip management and confirmations',
-      'Clean, modern mobile interface',
-      'Built for reliability on the move',
-      'Scales from single trips to repeat bookings',
+      'Student roster imported straight from phone contacts',
+      'Monthly collection view — mark paid in one tap',
+      'Live defaulters list so nothing slips a month',
+      'Pre-written fee reminders sent by SMS or WhatsApp',
+      'Shareable PDF invoices for parents',
+      'Offline-first, with cloud sync and sign-in across devices',
     ],
-    appComingSoon: true,
-    cover: { from: '#134e7c', to: '#0e7ea3' },
+    appStatus: 'closed-testing',
+    logo: '/projects/vanbook-logo.png',
+    cover: { from: '#131a24', to: '#134e7c' },
+    featured: false,
+  },
+  {
+    title: 'CaliFit',
+    slug: 'califit',
+    category: 'app',
+    categoryLabel: 'Mobile App · iOS & Android',
+    sector: 'Health & Fitness',
+    tagline: 'Snap a meal. Know the macros.',
+    description:
+      'A premium nutrition and fitness tracker with AI photo food logging, workout tracking and Health Connect sync.',
+    overview:
+      'CaliFit is a nutrition and fitness tracker that keeps the whole picture in one app — what you eat, how you train, and how your body responds. It carries the tracking depth people expect from MyFitnessPal, rebuilt around logging speed: search a food, scan a barcode, or point the camera at a plate and let AI estimate the meal and its macros in seconds. Workouts log sets and reps with a rest timer that starts itself, and a recovery model reads your own training history to say whether today is a training day or a rest day. Built once in Flutter for both platforms, offline-first, with a free tier that stays genuinely usable.',
+    year: '2026',
+    tech: ['Flutter', 'Dart', 'Supabase', 'Health Connect', 'RevenueCat'],
+    services: [
+      'Product strategy & PRD',
+      'Design system',
+      'Cross-platform engineering',
+      'AI integration',
+      'Subscription & billing',
+    ],
+    features: [
+      'AI photo food logging — estimate a meal and its macros from a photo',
+      'Food diary with barcode scan, custom foods and one-tap re-logging',
+      'Workout logging with auto-starting rest timer and personal records',
+      'Recovery analysis — per-muscle readiness from your own history',
+      'Body weight, nine measurement sites and adaptive water goals',
+      'Health Connect sync, metric or imperial, fully offline-first',
+    ],
+    appStatus: 'closed-testing',
+    logo: '/projects/califit-logo.png',
+    cover: { from: '#0f2b1a', to: '#22a14a' },
+    featured: false,
+  },
+  {
+    title: 'GST Khata',
+    slug: 'gst-khata',
+    category: 'app',
+    categoryLabel: 'Mobile App · Android',
+    sector: 'Fintech & Tax',
+    tagline: 'Record. Organize. Share with your CA.',
+    description:
+      'A Hindi-first, offline GST expense and sales tracker that turns an Indian shopkeeper’s bahi-khata into CA-ready reports.',
+    overview:
+      'Millions of Indian SME shopkeepers still run their books in a paper bahi-khata, then hand a shoebox of receipts to a CA every quarter. GST Khata replaces both. It is Hindi-first and offline-first — sales and expenses are entered in seconds, receipts are captured by camera and read with on-device OCR, and GST is calculated as you go. At filing time the whole ledger exports as a CA-ready Excel or PDF with GSTR-3B-ready figures, shared straight from the phone.',
+    year: '2026',
+    tech: ['Flutter', 'Dart', 'SQLite', 'ML Kit OCR', 'Google Drive API'],
+    services: ['Product design', 'Android development', 'Hindi localisation', 'Reporting & exports'],
+    features: [
+      'Hindi and English throughout — chosen on first launch',
+      'Sales and expense ledger with GST calculated automatically',
+      'Camera receipt capture with on-device OCR',
+      'GSTR-3B-ready summaries with pie and bar breakdowns',
+      'CA-ready Excel and PDF exports shared from the phone',
+      'Multi-business profiles, biometric lock and Drive backup',
+    ],
+    appStatus: 'closed-testing',
+    logo: '/projects/gst-khata-logo.png',
+    cover: { from: '#0f2a5c', to: '#f47b20' },
     featured: false,
   },
 ];
@@ -172,3 +243,10 @@ export const projects: Project[] = [
 export const getProjectBySlug = (slug: string) => projects.find((project) => project.slug === slug);
 
 export const featuredProjects = projects.filter((project) => project.featured);
+
+/** Badge copy for an app's release stage — kept here so cards and case studies never drift apart. */
+export const appStatusMeta: Record<AppStatus, { badge: string; detail: string }> = {
+  live: { badge: 'On Play Store', detail: 'Android app · Live on Google Play' },
+  'closed-testing': { badge: 'In closed testing', detail: 'Android app · In closed testing' },
+  'coming-soon': { badge: 'App soon', detail: 'Android app · Coming soon' },
+};

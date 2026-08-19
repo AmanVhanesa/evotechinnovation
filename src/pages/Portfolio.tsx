@@ -33,7 +33,7 @@ const Portfolio = () => {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-ink2 sm:text-xl">
               A growing collection of platforms, websites and mobile apps — built for education,
-              healthcare, agriculture and beyond.
+              healthcare, agriculture, finance, fitness and beyond.
             </p>
           </motion.div>
           <motion.div

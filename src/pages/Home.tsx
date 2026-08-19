@@ -19,8 +19,10 @@ const clients = [
   'SP International School',
   'NewMedix Pharma',
   'Syphon Agri Biotech',
-  'Cost Wise',
+  'Costwise',
   'Vanbook',
+  'CaliFit',
+  'GST Khata',
 ];
 
 /* ---------- Bento service illustrations (pure SVG) ---------- */
@@ -151,9 +153,9 @@ const processSteps = [
 ];
 
 const stats = [
-  { value: 6, suffix: '+', label: 'Products shipped' },
+  { value: 8, suffix: '+', label: 'Products shipped' },
   { value: 4, suffix: '', label: 'Live websites & platforms' },
-  { value: 3, suffix: '', label: 'Industries served' },
+  { value: 6, suffix: '', label: 'Industries served' },
   { value: 100, suffix: '%', label: 'In-house design & build' },
 ];
 
