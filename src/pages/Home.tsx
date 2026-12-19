@@ -21,6 +21,7 @@ const clients = [
   'Syphon Agri Biotech',
   'Costwise',
   'Vanbook',
+  'ForkFeed',
   'CaliFit',
   'GST Khata',
 ];
@@ -153,7 +154,7 @@ const processSteps = [
 ];
 
 const stats = [
-  { value: 8, suffix: '+', label: 'Products shipped' },
+  { value: 9, suffix: '+', label: 'Products shipped' },
   { value: 4, suffix: '', label: 'Live websites & platforms' },
   { value: 6, suffix: '', label: 'Industries served' },
   { value: 100, suffix: '%', label: 'In-house design & build' },

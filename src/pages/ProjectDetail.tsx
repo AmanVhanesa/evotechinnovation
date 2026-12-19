@@ -7,7 +7,7 @@ import CTAButton from '@/components/CTAButton';
 import Magnetic from '@/components/Magnetic';
 import ProjectCover from '@/components/ProjectCover';
 import Reveal from '@/components/Reveal';
-import { appStatusMeta, getProjectBySlug, projects } from '@/data/projects';
+import { getProjectBySlug, projects } from '@/data/projects';
 import usePageMeta from '@/hooks/usePageMeta';
 import { fadeInUp, pageTransition, scaleReveal } from '@/styles/motionVariants';
 
@@ -79,15 +79,15 @@ const ProjectDetail = () => {
                   </CTAButton>
                 </Magnetic>
               ) : null}
+              {project.appStoreUrl ? (
+                <CTAButton href={project.appStoreUrl} external variant="secondary">
+                  Download on the App Store
+                </CTAButton>
+              ) : null}
               {project.playStoreUrl ? (
                 <CTAButton href={project.playStoreUrl} external variant="secondary">
-                  Get it on Play Store
+                  Get it on Google Play
                 </CTAButton>
-              ) : project.appStatus ? (
-                <span className="pill !px-5 !py-3 text-[0.95rem] font-semibold">
-                  <span className="h-2 w-2 animate-pulse-dot rounded-full bg-brand-teal" />
-                  {appStatusMeta[project.appStatus].detail}
-                </span>
               ) : null}
             </div>
           </motion.div>

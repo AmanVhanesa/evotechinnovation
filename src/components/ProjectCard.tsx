@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ProjectCover from './ProjectCover';
-import { appStatusMeta } from '@/data/projects';
+import { appBadge } from '@/data/projects';
 import { scaleReveal } from '@/styles/motionVariants';
 import type { Project } from '@/types/project';
 
@@ -15,7 +15,10 @@ const ArrowUpRight = ({ className = '' }: { className?: string }) => (
   </svg>
 );
 
-const ProjectCard = ({ project }: ProjectCardProps) => (
+const ProjectCard = ({ project }: ProjectCardProps) => {
+  const badge = appBadge(project);
+
+  return (
   <motion.article
     variants={scaleReveal}
     initial="hidden"
@@ -42,12 +45,9 @@ const ProjectCard = ({ project }: ProjectCardProps) => (
         <span className="glass absolute left-3 top-3 rounded-pill px-3 py-1 text-[0.7rem] font-semibold text-ink">
           {project.sector}
         </span>
-        {project.appStatus ? (
+        {badge ? (
           <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-pill bg-black/60 px-3 py-1 text-[0.7rem] font-semibold text-white backdrop-blur">
-            {project.appStatus !== 'live' ? (
-              <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand-tealsoft" />
-            ) : null}
-            {appStatusMeta[project.appStatus].badge}
+            {badge}
           </span>
         ) : null}
       </Link>
@@ -93,10 +93,21 @@ const ProjectCard = ({ project }: ProjectCardProps) => (
               Google Play <ArrowUpRight />
             </a>
           ) : null}
+          {project.appStoreUrl ? (
+            <a
+              href={project.appStoreUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-pill border border-line px-4 py-2 text-sm font-semibold text-brand-cyan transition hover:border-brand-cyan/40 hover:bg-brand-cyan/5"
+            >
+              App Store <ArrowUpRight />
+            </a>
+          ) : null}
         </div>
       </div>
     </div>
   </motion.article>
-);
+  );
+};
 
 export default ProjectCard;

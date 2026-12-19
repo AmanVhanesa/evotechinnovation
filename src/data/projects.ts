@@ -1,29 +1,33 @@
-import type { AppStatus, Project } from '@/types/project';
+import type { AppPlatform, AppStatus, Project } from '@/types/project';
 
 export const projects: Project[] = [
   {
     title: 'Learnovo',
     slug: 'learnovo',
     category: 'platform',
-    categoryLabel: 'Cloud Platform · School ERP',
+    categoryLabel: 'Cloud Platform · Web, iOS & Android',
     sector: 'Education',
     tagline: 'The operating system for modern schools.',
     description:
-      'An all-in-one cloud school-management platform and ERP that runs an entire institution from one secure system.',
+      'An all-in-one cloud school-management platform and ERP — on the web, the App Store and Google Play.',
     overview:
-      'Learnovo is a cloud school-management platform and ERP built for K-12 institutions. It brings students, fees, attendance, exams, timetables, payroll, transport and parent communication together in one secure system — replacing a tangle of registers and spreadsheets with a single source of truth for staff, parents and administrators.',
+      'Learnovo is a cloud school-management platform and ERP built for K-12 institutions. It brings students, fees, attendance, exams, timetables, payroll, transport and parent communication together in one secure system — replacing a tangle of registers and spreadsheets with a single source of truth for staff, parents and administrators. Companion iOS and Android apps, live on the App Store and Google Play, put the school in every parent’s and teacher’s pocket.',
     year: '2024',
-    tech: ['React', 'Node.js', 'PostgreSQL', 'Cloud Hosting', 'REST API'],
-    services: ['Product design', 'Full-stack engineering', 'SaaS architecture', 'Parent & staff portals'],
+    tech: ['React', 'Node.js', 'PostgreSQL', 'Cloud Hosting', 'REST API', 'iOS', 'Android'],
+    services: ['Product design', 'Full-stack engineering', 'SaaS architecture', 'Parent & staff portals', 'iOS & Android apps'],
     features: [
       'Student records, admissions and digital ID in one place',
       'Fee collection, invoicing and payroll automation',
       'Attendance, exams, results and timetable management',
       'Transport tracking and parent communication',
+      'Native iOS and Android apps for parents, staff and admins',
       'Secure, role-based cloud access with a free 14-day trial',
     ],
     liveUrl: 'https://learnovoportal.com',
     liveLabel: 'learnovoportal.com',
+    appStoreUrl: 'https://apps.apple.com/in/app/learnovo-school-management/id6810116532',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.learnovo.app',
+    platforms: { ios: 'live', android: 'live' },
     image: '/projects/learnovo-dashboard.png',
     gallery: [
       { src: '/projects/learnovo-hero.png', alt: 'Learnovo marketing homepage — manage your school the smart way' },
@@ -39,7 +43,7 @@ export const projects: Project[] = [
     title: 'SP International School',
     slug: 'sp-international-school',
     category: 'web',
-    categoryLabel: 'Website + Mobile App',
+    categoryLabel: 'Website + Android App',
     sector: 'Education',
     tagline: 'The future begins here.',
     description:
@@ -59,7 +63,8 @@ export const projects: Project[] = [
     liveUrl: 'https://spinternationalschool.com',
     liveLabel: 'spinternationalschool.com',
     liveEmbed: true,
-    appStatus: 'coming-soon',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.evotech.sp',
+    platforms: { android: 'live' },
     cover: { from: '#0e7ea3', to: '#134e7c' },
     featured: true,
   },
@@ -138,7 +143,8 @@ export const projects: Project[] = [
       'Multi-currency support with 150+ currencies',
       'Biometric lock, daily reminders and a true dark theme',
     ],
-    appStatus: 'closed-testing',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.evotechinnovations.costwise',
+    platforms: { android: 'live' },
     logo: '/projects/costwise-logo.png',
     gallery: [
       { src: '/projects/costwise-dashboard.webp', alt: 'Costwise home screen showing total balance, quick actions and recent transactions' },
@@ -173,9 +179,37 @@ export const projects: Project[] = [
       'Shareable PDF invoices for parents',
       'Offline-first, with cloud sync and sign-in across devices',
     ],
-    appStatus: 'closed-testing',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.evotech.vanbook',
+    platforms: { android: 'live' },
     logo: '/projects/vanbook-logo.png',
     cover: { from: '#131a24', to: '#134e7c' },
+    featured: false,
+  },
+  {
+    title: 'ForkFeed',
+    slug: 'forkfeed',
+    category: 'app',
+    categoryLabel: 'Mobile App · Android',
+    sector: 'Food & Cooking',
+    tagline: 'Save it. Cook it. Love it.',
+    description:
+      'Turns recipes buried in YouTube videos, reels and posts into clean, step-by-step recipes you can plan and cook from.',
+    overview:
+      'People save cooking videos and posts and never cook them, because the recipe is buried in a caption, a description or spoken aloud. ForkFeed fixes that. Share a video or post straight into the app — or paste a link — and AI pulls out a clean, structured recipe: ingredients with quantities and ordered steps. Recipes land in a personal library, scale to any number of servings, drop onto a meal-planner day and come with a reminder so they actually get cooked. Warm, calm and clutter-free, in light and dark.',
+    year: '2026',
+    tech: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'AI extraction'],
+    services: ['Product design', 'Mobile engineering', 'AI integration', 'Backend & auth'],
+    features: [
+      'Share a video or post straight into the app, or paste a link',
+      'AI extracts ingredients and ordered steps from messy captions',
+      'Personal recipe library with a servings scaler',
+      'Meal planner with on-device cooking reminders',
+      'Warm light and dark themes, built for the kitchen',
+    ],
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.evotech.forkfeed',
+    platforms: { android: 'live' },
+    logo: '/projects/forkfeed-logo.png',
+    cover: { from: '#F6ECDB', to: '#CE7355' },
     featured: false,
   },
   {
@@ -206,7 +240,8 @@ export const projects: Project[] = [
       'Body weight, nine measurement sites and adaptive water goals',
       'Health Connect sync, metric or imperial, fully offline-first',
     ],
-    appStatus: 'closed-testing',
+    appStoreUrl: 'https://apps.apple.com/in/app/califit-ai-calorie-counter/id6810300546',
+    platforms: { ios: 'live', android: 'coming-soon' },
     logo: '/projects/califit-logo.png',
     cover: { from: '#0f2b1a', to: '#22a14a' },
     featured: false,
@@ -233,7 +268,7 @@ export const projects: Project[] = [
       'CA-ready Excel and PDF exports shared from the phone',
       'Multi-business profiles, biometric lock and Drive backup',
     ],
-    appStatus: 'closed-testing',
+    platforms: { android: 'closed-testing' },
     logo: '/projects/gst-khata-logo.png',
     cover: { from: '#0f2a5c', to: '#f47b20' },
     featured: false,
@@ -244,9 +279,12 @@ export const getProjectBySlug = (slug: string) => projects.find((project) => pro
 
 export const featuredProjects = projects.filter((project) => project.featured);
 
-/** Badge copy for an app's release stage — kept here so cards and case studies never drift apart. */
-export const appStatusMeta: Record<AppStatus, { badge: string; detail: string }> = {
-  live: { badge: 'On Play Store', detail: 'Android app · Live on Google Play' },
-  'closed-testing': { badge: 'In closed testing', detail: 'Android app · In closed testing' },
-  'coming-soon': { badge: 'App soon', detail: 'Android app · Coming soon' },
+const storeName: Record<AppPlatform, string> = { ios: 'App Store', android: 'Google Play' };
+
+/** Card badge naming the stores an app is live on. Unreleased stages are tracked here but never shown. */
+export const appBadge = (project: Project): string | null => {
+  const live = (Object.entries(project.platforms ?? {}) as [AppPlatform, AppStatus][])
+    .filter(([, status]) => status === 'live')
+    .map(([platform]) => storeName[platform]);
+  return live.length ? `On ${live.join(' & ')}` : null;
 };

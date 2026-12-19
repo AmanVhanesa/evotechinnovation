@@ -1,7 +1,9 @@
 export type ProjectCategory = 'platform' | 'web' | 'app';
 
-/** Where an app currently sits on its route to the Play Store. */
+/** Where an app currently sits on its route to a store. */
 export type AppStatus = 'live' | 'closed-testing' | 'coming-soon';
+
+export type AppPlatform = 'ios' | 'android';
 
 export interface Project {
   title: string;
@@ -22,7 +24,9 @@ export interface Project {
   liveEmbed?: boolean;
   /** Only set once the listing is public — closed-testing builds have no shareable link. */
   playStoreUrl?: string;
-  appStatus?: AppStatus;
+  appStoreUrl?: string;
+  /** Release stage per store; a platform left out means the app isn't planned there. */
+  platforms?: Partial<Record<AppPlatform, AppStatus>>;
   /** Optional real screenshot at /public/projects/<slug>.* — overrides the generated cover. */
   image?: string;
   /** Brand mark at /public/projects/<slug>-logo.png, shown on a tinted plate as the cover. */
