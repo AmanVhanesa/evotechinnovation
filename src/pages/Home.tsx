@@ -19,6 +19,7 @@ const clients = [
   'SP International School',
   'NewMedix Pharma',
   'Syphon Agri Biotech',
+  'D-Square Technologies',
   'Costwise',
   'Vanbook',
   'ForkFeed',
@@ -154,9 +155,9 @@ const processSteps = [
 ];
 
 const stats = [
-  { value: 9, suffix: '+', label: 'Products shipped' },
-  { value: 4, suffix: '', label: 'Live websites & platforms' },
-  { value: 6, suffix: '', label: 'Industries served' },
+  { value: 10, suffix: '+', label: 'Products shipped' },
+  { value: 5, suffix: '', label: 'Live websites & platforms' },
+  { value: 7, suffix: '', label: 'Industries served' },
   { value: 100, suffix: '%', label: 'In-house design & build' },
 ];
 

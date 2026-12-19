@@ -12,6 +12,7 @@ const liveProjects = [
   { label: 'SP International School', href: 'https://spinternationalschool.com' },
   { label: 'NewMedix Pharma', href: 'https://newmedixpharma.com' },
   { label: 'Syphon Agri Biotech', href: 'https://syphonagribiotech.com' },
+  { label: 'D-Square Technologies', href: 'https://dsquaretechnologies.in' },
 ];
 
 const Footer = () => (
